@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HNGU Welcome Party</title>
+  <style>
+    /* full CSS exactly as you had it */
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f4fb;
+      color: #333;
+      line-height: 1.4;
+    }
+    h1, h2, h3, h4, h5 {
+      margin: 0;
+    }
+    :root {
+      --gradient-start: #6a4eff;
+      --gradient-end: #ff6e5a;
+      --gradient-alt-start: #7958ff;
+      --gradient-alt-end: #ff4982;
+      --gradient-third-start: #7a4eff;
+      --gradient-third-end: #ff4982;
+      --btn-gradient-start: #6a4eff;
+      --btn-gradient-end: #ffa841;
+    }
+    .hero {
+      position: relative;
+      height: 500px;
+      background: 
+        linear-gradient(135deg, rgba(106,78,255,0.7), rgba(255,110,90,0.7)),
+        url("https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/768a2f74-bb2b-49fe-b582-a66e57daca9d.png");
+      background-size: cover;
+      background-position: center center;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 0 20px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 4rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      text-shadow: 0 0 8px rgb(106 78 255 / .85);
+      letter-spacing: 0.1em;
+    }
+    .hero .gradient-bar {
+      width: 280px;
+      height: 30px;
+      margin-bottom: 15px;
+      background: linear-gradient(90deg, var(--gradient-start), var(--btn-gradient-end));
+      border-radius: 8px;
+      box-shadow: 0 6px 15px rgb(106 78 255 / 0.6);
+    }
+    .hero p {
+      max-width: 450px;
+      font-size: 1.2rem;
+      margin-bottom: 28px;
+      font-weight: 500;
+      text-shadow: 0 0 10px rgba(0,0,0,0.2);
+      line-height: 1.4;
+      letter-spacing: 0.03em;
+    }
+    .hero .btn-group {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .hero button {
+      border: none;
+      outline: none;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 12px 22px;
+      border-radius: 6px;
+      color: white;
+      background: linear-gradient(90deg, var(--gradient-start), var(--btn-gradient-end));
+      transition: background 0.3s ease;
+      box-shadow: 0 6px 15px rgb(106 78 255 / 0.6);
+      user-select: none;
+    }
+    .hero button.register-btn {
+      background: linear-gradient(90deg, var(--btn-gradient-start), var(--btn-gradient-end));
+    }
+    .hero button.party-btn {
+      background: linear-gradient(90deg, var(--gradient-start), var(--gradient-alt-end));
+    }
+    .hero button:hover {
+      filter: brightness(1.15);
+    }
+    .gradient-section {
+      margin: 50px 12px 25px;
+      height: 25px;
+      border-radius: 6px;
+      background: linear-gradient(90deg, var(--gradient-alt-start), var(--gradient-alt-end));
+      box-shadow: 0 5px 15px rgba(255,73,130,0.5);
+      max-width: 960px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .info-cards {
+      max-width: 960px;
+      margin: 0 auto 55px;
+      display: flex;
+      gap: 24px;
+      padding: 0 12px;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .card {
+      background: white;
+      flex: 1 1 200px;
+      min-width: 200px;
+      padding: 24px 18px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgb(106 78 255 / 0.15);
+      text-align: center;
+      transition: box-shadow 0.3s ease;
+    }
+    .card:hover {
+      box-shadow: 0 8px 25px rgb(106 78 255 / 0.35);
+    }
+    .card .subtitle {
+      font-weight: 600;
+      margin-bottom: 12px;
+      font-size: 1.15rem;
+      color: var(--gradient-start);
+    }
+    .card:nth-child(2) .subtitle {
+      color: #ff6e84;
+    }
+    .card:nth-child(3) .subtitle {
+      color: #ffa841;
+    }
+    .card .title {
+      font-weight: 700;
+      font-size: 1.125rem;
+      margin-bottom: 5px;
+      color: #111;
+    }
+    .card .small-text {
+      font-size: 0.85rem;
+      color: #777;
+      font-weight: 500;
+    }
+    .registration-section {
+      max-width: 960px;
+      margin: 0 auto 48px;
+      padding: 0 12px 50px;
+    }
+    .registration-bar {
+      height: 18px;
+      border-radius: 8px;
+      margin-bottom: 25px;
+      background: linear-gradient(90deg, var(--gradient-start), var(--gradient-alt-end));
+      box-shadow: 0 5px 18px rgb(106 78 255 / 0.45);
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    form {
+      background: white;
+      border-radius: 15px;
+      padding: 35px 40px 42px;
+      box-shadow: 0 8px 24px rgb(106 78 255 / 0.2);
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    form h2 {
+      text-align: center;
+      color: var(--gradient-start);
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+    form p {
+      text-align: center;
+      font-weight: 500;
+      color: #8a84c8;
+      margin-bottom: 30px;
+      font-size: 0.95rem;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+      gap: 18px 24px;
+      margin-bottom: 30px;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--gradient-start);
+    }
+    input[type="text"],
+    input[type="email"],
+    select {
+      width: 100%;
+      padding: 10px 14px;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: 1px solid #dcdcec;
+      background-color: #fafaff;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+      font-weight: 500;
+      color: #555;
+    }
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    select:focus {
+      outline: none;
+      border-color: #8b71f7;
+      box-shadow: 0 0 8px rgb(106 78 255 / 0.4);
+      background-color: #fff;
+    }
+    option {
+      font-weight: 400;
+      color: #333;
+    }
+    .btn-submit {
+      display: block;
+      width: 100%;
+      background: linear-gradient(90deg, var(--gradient-start), var(--gradient-alt-end));
+      border: none;
+      padding: 14px 0;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: white;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: filter 0.3s ease;
+      user-select: none;
+    }
+    .btn-submit:hover {
+      filter: brightness(1.15);
+    }
+    footer {
+      background: var(--gradient-alt-start);
+      color: white;
+      padding: 40px 20px 48px;
+      text-align: center;
+      font-weight: 600;
+    }
+    footer h3 {
+      margin-bottom: 6px;
+      font-size: 1.3rem;
+    }
+    footer p {
+      margin: 8px 0 18px;
+      font-weight: 500;
+      font-size: 1rem;
+      color: #d7d2ff;
+    }
+    footer small {
+      font-weight: 400;
+      font-size: 0.85rem;
+      display: block;
+      margin-bottom: 20px;
+      color: #bbafff;
+    }
+    footer button {
+      background: #ff6876;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 28px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: white;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: 0 4px 12px rgb(255 104 118 / 0.6);
+      transition: filter 0.3s ease;
+    }
+    footer button:hover {
+      filter: brightness(1.15);
+    }
+    @media (max-width: 700px) {
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+      .hero p {
+        font-size: 1rem;
+      }
+      .info-cards {
+        flex-direction: column;
+        gap: 25px;
+        padding: 0 24px;
+      }
+      .card {
+        min-width: auto;
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .registration-section {
+        padding-bottom: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero" role="banner" aria-label="Welcome Party Event">
+      <h1 aria-label="HNGU">HNGU</h1>
+      <div class="gradient-bar" aria-hidden="true"></div>
+      <p>Join us for an unforgettable celebration as we welcome new students to our college family!</p>
+      <div class="btn-group" role="group" aria-label="Event actions">
+        <button class="register-btn" type="button" id="registerBtn">Register Now</button>
+        <button class="party-btn" type="button" id="detailsBtn">Party Details</button>
+      </div>
+    </section>
+
+    <div class="gradient-section" aria-hidden="true"></div>
+
+    <section class="info-cards" aria-label="Event Information">
+      <article class="card" role="group" aria-labelledby="dateTitle">
+        <h3 class="subtitle" id="dateTitle">Date</h3>
+        <p class="title">aug 18 to 22, 2025</p>
+        <small class="small-text">all</small>
+      </article>
+      <article class="card" role="group" aria-labelledby="timeTitle">
+        <h3 class="subtitle" id="timeTitle" style="color:#ff6e84;">Time</h3>
+        <p class="title">8:20 to 12:00 PM</p>
+        <small class="small-text">Onwards</small>
+      </article>
+      <article class="card" role="group" aria-labelledby="venueTitle">
+        <h3 class="subtitle" id="venueTitle" style="color:#ffa841;">Venue</h3>
+        <p class="title">HNGU Main Auditorium</p>
+        <small class="small-text">College Campus</small>
+      </article>
+      <article class="card" role="group" aria-labelledby="registeredTitle">
+        <h3 class="subtitle" id="registeredTitle">Registered</h3>
+        <p class="title" id="registeredCount">0</p>
+        <small class="small-text">Students</small>
+      </article>
+    </section>
+
+    <section class="registration-section" aria-label="Student Registration Form">
+      <div class="registration-bar" aria-hidden="true"></div>
+      <form id="registrationForm" novalidate>
+        <h2>Student Registration</h2>
+        <p>Fill in your details to join the celebration!</p>
+        <div class="form-grid">
+          <div>
+            <label for="fullname">Full Name *</label>
+            <input type="text" id="fullname" name="fullname" placeholder="Enter your full name" required autocomplete="name" />
+          </div>
+          <div>
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email" required autocomplete="email" />
+          </div>
+          <div>
+            <label for="phone">Phone Number *</label>
+            <input type="text" id="phone" name="phone" placeholder="Enter your phone number" required inputmode="tel" pattern="[0-9\s\-\+\(\)]{7,}" autocomplete="tel" />
+          </div>
+          <div>
+            <label for="rollnumber">Roll Number *</label>
+            <input type="text" id="rollnumber" name="rollnumber" placeholder="Enter your roll number" required autocomplete="off" />
+          </div>
+          <div>
+            <label for="course">Course *</label>
+            <select id="course" name="course" required>
+              <option value="" disabled selected>Select your course</option>
+              <option value="BCA">BCA</option>
+              <option value="BBA">BBA</option>
+              <option value="BA">BA</option>
+              <option value="BSc">BSc</option>
+              <option value="BCom">BCom</option>
+            </select>
+          </div>
+          <div>
+            <label for="year">Year *</label>
+            <select id="year" name="year" required>
+              <option value="" disabled selected>Select your year</option>
+              <option value="1st">1st</option>
+              <option value="2nd">2nd</option>
+              <option value="3rd">3rd</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn-submit" aria-label="Register for Party">Register for Party</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <h3>HNGU College</h3>
+    <p>Where Education Meets Excellence</p>
+    <small>For any queries, contact us at: party@hngu.edu | +91 12345 67890</small>
+    <button id="downloadBtn" aria-label="Download website image">Download Website Image</button>
+  </footer>
+
+  <script>
+  const form = document.getElementById('registrationForm');
+  const registeredCountElem = document.getElementById('registeredCount');
+
+  async function refreshCount() {
+    try {
+     const res = await fetch('http://localhost:3001/api/registered-count');
+
+      if (!res.ok) {
+        console.warn('Count fetch failed status', res.status);
+        return;
+      }
+      const data = await res.json();
+      registeredCountElem.textContent = data.count ?? 0;
+    } catch (e) {
+      console.warn('Could not fetch count', e);
+    }
+  }
+
+  refreshCount();
+
+  form.addEventListener('submit', async function(event) {
+    event.preventDefault();
+
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    const payload = {
+      fullname: document.getElementById('fullname').value.trim(),
+      email: document.getElementById('email').value.trim(),
+      phone: document.getElementById('phone').value.trim(),
+      rollnumber: document.getElementById('rollnumber').value.trim(),
+      course: document.getElementById('course').value,
+      year: document.getElementById('year').value,
+    };
+
+    try {
+      const resp = await fetch('http://localhost:3001/api/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+
+      const text = await resp.text();
+      let result;
+      try {
+        result = JSON.parse(text);
+      } catch (parseErr) {
+        console.error('Non-JSON response:', text);
+        alert('Unexpected server response; check console.');
+        return;
+      }
+
+      if (resp.ok) {
+        registeredCountElem.textContent = result.registeredCount;
+        alert('Thank you for registering! See you at the party!');
+        form.reset();
+      } else {
+        console.warn('Registration error payload:', result);
+        alert(result.error || (result.errors ? result.errors.map(e => e.msg).join(', ') : 'Registration failed'));
+      }
+    } catch (err) {
+      console.error('Network or fetch error:', err);
+      alert('Network error. Please try again later.');
+    }
+  });
+
+  document.getElementById('registerBtn').addEventListener('click', () => {
+    document.getElementById('fullname').focus();
+    window.scrollTo({
+      top: document.querySelector('.registration-section').offsetTop - 20,
+      behavior: 'smooth'
+    });
+  });
+
+  document.getElementById('detailsBtn').addEventListener('click', () => {
+    window.scrollTo({
+      top: document.querySelector('.info-cards').offsetTop - 20,
+      behavior: 'smooth'
+    });
+  });
+
+  document.getElementById('downloadBtn').addEventListener('click', () => {
+    alert('This feature requires server support or external libraries and cannot be implemented fully in pure HTML/JS without dependencies.');
+  });
+</script>
